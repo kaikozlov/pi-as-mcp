@@ -349,8 +349,14 @@ function createPiMcpServerFactory(opts: Options, herdr: HerdrRuntime | undefined
 			// MCP takes a JSON argument object and has no standard field for Pi's raw-input grammar.
 			// See https://github.com/modelcontextprotocol/modelcontextprotocol/issues/3238
 			description = description
-				.replace("The input is raw JavaScript (not JSON, no code fence), run", "Put JavaScript in the `code` argument without code fences. The code runs")
-				.replace("keep JSON values across codemode calls.", "keep JSON values in the current script.");
+				.replace(
+					"the input is the raw body of an async function (not JSON, no code fence).",
+					"put the body of an async function in the `code` argument (no code fence).",
+				)
+				.replace(
+					"`store(key, value)`/`load(key)` across calls",
+					"`store(key, value)`/`load(key)` in the current script",
+				);
 		}
 		// ChatGPT can stop using tools in an existing chat without this hint. It does not restrict execution.
 		return {

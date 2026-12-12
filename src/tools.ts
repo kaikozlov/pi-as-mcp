@@ -99,16 +99,22 @@ export function createTools(
 			sourceInfo: { path: import.meta.path, source: "pi-as-mcp", scope: "temporary", origin: "top-level" },
 		}));
 		const registered: McpTool["definition"][] = [];
-		const api = {
+		const api: Pick<
+			ExtensionAPI,
+			"registerTool" | "on" | "getAllTools" | "getActiveTools" | "getPendingNamespaces" | "getSettings" | "appendEntry"
+		> = {
 			registerTool: (tool) => { registered.push(tool); },
+			on: () => () => {},
 			getAllTools: () => available,
+			getActiveTools: () => available.map((tool) => tool.name),
+			getPendingNamespaces: () => [],
 			getSettings: () => ({}),
 			appendEntry(type, data) {
 				const session = sessions.getStore();
 				if (!session) throw new Error("No active Code Mode call.");
 				session.appendCustomEntry(type, data);
 			},
-		} satisfies Pick<ExtensionAPI, "registerTool" | "getAllTools" | "getSettings" | "appendEntry">;
+		};
 		createCodemodeExtension({ models: false, mode: "on" })(api as ExtensionAPI);
 		const [definition] = registered;
 		if (!definition) throw new Error("Pi did not register codemode.");
