@@ -23,7 +23,7 @@
     "logs": "./scripts/service.sh logs"
   },
   "dependencies": {
-    "@earendil-works/pi-coding-agent": "^1.11.0",
+    "@earendil-works/pi-coding-agent": "^1.12.0",
     "@earendil-works/pi-server": "^1.1.0",
     "@modelcontextprotocol/server": "2.6.0",
     "jose": "^6.3.1"
